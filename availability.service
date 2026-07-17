@@ -1,0 +1,15 @@
+[Unit]
+Description=Availability API
+After=network.target
+
+[Service]
+ExecStart=/opt/availability/availability-server
+WorkingDirectory=/opt/availability
+Environment=PORT=8080
+Environment=DATABASE_PATH=/opt/availability/availability.db
+Environment=ALLOWED_ORIGIN=https://saatavuus.pennanen.dev
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
