@@ -5,6 +5,7 @@ import { FormattedMessage, useIntl } from 'react-intl'
 import { api } from '@/shared/api/client'
 import { setToken, getKnownEvents } from '@/shared/api/token'
 import { Button } from '@/shared/ui/Button'
+import { countEvent } from '@/shared/visitStats'
 import { LocaleSwitcher } from '@/shared/i18n/LocaleSwitcher'
 import { DatePicker } from './DatePicker'
 
@@ -44,6 +45,7 @@ export function CreateEventPage() {
     }
 
     setToken(data.eventId, data.hostToken)
+    countEvent('created an event')
     navigate({ to: '/events/$eventId', params: { eventId: data.eventId } })
   }
 

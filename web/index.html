@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Saatavuus</title>
+    <script>
+        window.goatcounter = {
+            path: () => location.host,
+            referrer: (url) => (url.startsWith(location.origin) ? '' : url)
+        }
+    </script>
+    <script async src="https://stats.pennanen.dev/count.js" data-goatcounter="https://stats.pennanen.dev/count"></script>
   </head>
   <body>
     <div id="root"></div>

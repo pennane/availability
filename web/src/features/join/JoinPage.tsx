@@ -6,6 +6,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { api } from '@/shared/api/client'
 import { Button } from '@/shared/ui/Button'
 import { setToken } from '@/shared/api/token'
+import { countEvent } from '@/shared/visitStats'
 
 type Props = {
   eventId: string
@@ -38,6 +39,7 @@ export function JoinPage({ eventId, event, shareToken }: Props) {
     }
 
     setToken(eventId, data.token)
+    countEvent('joined an event')
     await queryClient.invalidateQueries({ queryKey: ['event', eventId] })
     navigate({ to: '/events/$eventId', params: { eventId } })
   }
